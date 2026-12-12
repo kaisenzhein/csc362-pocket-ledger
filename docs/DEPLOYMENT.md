@@ -1,12 +1,14 @@
 # Deploy the CSC362 PHP project
 
-This repository is a complete PHP application. GitHub stores its code; Vercel runs it; a hosted MySQL/MariaDB database stores the four project tables. An authenticated TLS Redis service keeps login sessions shared between Vercel instances.
+This repository is a complete PHP application. GitHub stores its code; Vercel runs it; TiDB Cloud stores the four project tables in MySQL-compatible mode. An authenticated TLS Redis service keeps login sessions shared between Vercel instances.
 
 ## 1. Prepare the databases
 
-Use a new, empty database for this CSC362 project, separate from any CSC350 project. Import `database/schema.sql` with your provider's SQL console or a MySQL client. The schema uses MySQL 8.0.16+ / MariaDB 10.4+ features. Use a supported release.
+The CSC362 database is `expense_tracker_csc362` in the `csc362-pocket-ledger` TiDB Cloud Starter instance under the `pocket-ledger` project. It was created separately from the CSC350 database. The four tables in `database/schema.sql` have already been imported and verified in TiDB Cloud's SQL Editor. Do not import a second copy unless setting up another instance.
 
-Create an application user with SELECT, INSERT, UPDATE and DELETE privileges for this database. Use the provider's public hostname, external port, database name and application credentials. The online app verifies TLS and refuses an unencrypted connection. If the provider uses its own CA, supply its CA certificate as `DB_SSL_CA_BASE64`.
+TiDB disables CHECK constraints by default. `SET GLOBAL tidb_enable_check_constraint = ON;` was applied to this instance, and the setting was verified as `1` before creating the tables. Check this setting again if the instance is replaced. The local XAMPP database uses MySQL/MariaDB and is separate.
+
+Create an application user with SELECT, INSERT, UPDATE and DELETE privileges for this database if TiDB Cloud permits it. Use the instance's **Connect** dialog to obtain its public hostname, port, database name and application credentials. The online app verifies TLS and refuses an unencrypted connection. TiDB Cloud's public endpoint uses a publicly trusted CA, which the container's CA bundle should verify; if that fails, supply the provider's CA certificate as `DB_SSL_CA_BASE64`.
 
 For Redis, use a single-primary service supporting PHPRedis session locking and TLS, such as an Upstash Redis database. Copy its TCP endpoint and port, username and password. Do not use its HTTP REST URL/token as a Redis TCP connection.
 
@@ -22,8 +24,8 @@ Add these private environment variables for **Production** before deployment:
 |---|---|
 | `APP_ENV` | `production` |
 | `DB_HOST` | Hosted MySQL hostname, without `https://` or a port |
-| `DB_PORT` | Provider's external database port |
-| `DB_NAME` | Name of the separate CSC362 database |
+| `DB_PORT` | `4000` for this TiDB Cloud instance |
+| `DB_NAME` | `expense_tracker_csc362` |
 | `DB_USER` | Application database username |
 | `DB_PASSWORD` | Application database password |
 | `DB_SSL_REQUIRED` | `1` |
