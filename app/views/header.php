@@ -13,7 +13,7 @@ function icon(string $name): string {
 }
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title><?= e($title) ?> · Pocket Ledger</title><link rel="stylesheet" href="assets/vendor/bootstrap.min.css"><link rel="stylesheet" href="assets/app.css?v=20261212"><script src="assets/app.js?v=20261212" defer></script></head>
+<title><?= e($title) ?> · Pocket Ledger</title><link rel="stylesheet" href="assets/vendor/bootstrap.min.css"><link rel="stylesheet" href="assets/app.css?v=20261212"><?php if ($page === 'transactions'): ?><link rel="stylesheet" href="assets/transactions.css?v=20261213"><?php endif; ?><script src="assets/app.js?v=20261212" defer></script></head>
 <body class="<?= $user ? 'app-body' : 'auth-body' ?>"><a class="skip-link" href="#main">Skip to content</a>
 <?php if ($user): ?>
 <aside class="sidebar no-print"><a class="brand" href="<?= e(url('dashboard')) ?>"><span class="brand-mark">p.</span><span>Pocket Ledger<small>PERSONAL EXPENSE TRACKER</small></span></a>
