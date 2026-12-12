@@ -1,6 +1,6 @@
 # Database design
 
-Open `public/assets/erd.svg` for the printable ERD. The diagram is kept separate from the website for the hard-copy presentation.
+Open `docs/erd.svg` for the printable ERD. The diagram is kept separate from the website for the hard-copy presentation.
 
 ```mermaid
 erDiagram
@@ -88,4 +88,4 @@ The `(user_id,transaction_date)` index supports a user’s date-range queries. F
 - Account creation and deletion use database transactions. Account deletion removes children before the User row, then commits the group of changes.
 - The automatic XAMPP installer creates a database account restricted to the project’s four-table data operations.
 
-This is a local school demonstration. It does not include email verification, password recovery, production monitoring, or rate-limited sign-in.
+This is a school demonstration application. It does not include email verification, password recovery, production monitoring, or rate-limited sign-in.

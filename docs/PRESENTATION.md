@@ -18,7 +18,7 @@ The flow is: browser → PHP → database → PHP → browser. The user does not
 
 ## 4. Database and ERD — 90 seconds
 
-Show the printed ERD from `public/assets/erd.svg`.
+Show the printed ERD from `docs/erd.svg`.
 
 There are exactly four tables. Users stores account details and password hashes. Categories stores names and whether a category is Income or Expense. Payment_Methods stores methods such as Cash and Bank transfer. Transactions stores the amount, date, description, and links to the other tables.
 
