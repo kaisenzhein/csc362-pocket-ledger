@@ -1,0 +1,21 @@
+<?php
+function pageHeading(string $eyebrow, string $heading, string $description, bool $add = false): void { ?>
+<div class="page-heading"><div><span class="eyebrow"><?= e($eyebrow) ?></span><h1><?= e($heading) ?></h1><p><?= e($description) ?></p></div><?php if ($add): ?><a class="btn btn-primary" href="<?= e(url('transaction')) ?>">＋ Add transaction</a><?php endif; ?></div>
+<?php }
+function monthPicker(string $page, array $f): void { ?>
+<form class="month-picker no-print" method="get"><input type="hidden" name="page" value="<?= e($page) ?>"><label for="month">Reporting month</label><input class="form-control" id="month" name="month" type="month" min="1000-01" max="9999-12" value="<?= e($f['month']) ?>" required><button class="btn btn-outline-secondary">Apply</button></form>
+<?php }
+function statCards(array $s): void { ?>
+<div class="stat-grid"><article class="stat-card income"><div><span>Total income</span><span class="stat-symbol">↙</span></div><strong><?= money($s['income']) ?></strong><small>Money received this month</small></article><article class="stat-card expense"><div><span>Total expenses</span><span class="stat-symbol">↗</span></div><strong><?= money($s['expense']) ?></strong><small>Money spent this month</small></article><article class="stat-card balance"><div><span>Remaining balance</span><span class="stat-symbol">≈</span></div><strong><?= money($s['balance']) ?></strong><small>This month’s income minus expenses</small></article></div>
+<?php }
+function spendingBars(array $rows, int $total): void {
+    if (!$rows) { echo '<div class="empty-state"><span>○</span><h3>A fresh start</h3><p>Your expense breakdown will appear after your first expense.</p></div>'; return; }
+    $colors=['#325fca','#29a78e','#eba15a','#9a79c7','#cf7383','#6e94a5'];
+    foreach($rows as $i=>$r) { $share=$total>0?round(cents($r['total'])/$total*100,1):0; ?>
+<div class="spending-row"><div><span><i style="background:<?= $colors[$i%6] ?>"></i><?= e($r['category_name']) ?></span><strong><?= money(cents($r['total'])) ?></strong></div><div class="spending-track" role="img" aria-label="<?= e($r['category_name'].' '.$share.' percent') ?>"><span style="width:<?= $share ?>%;background:<?= $colors[$i%6] ?>"></span></div><small><?= $share ?>% of expenses</small></div>
+<?php } }
+function transactionTable(array $rows, bool $actions, string $month): void {
+    if (!$rows) { ?><div class="empty-state"><span>↔</span><h3>No transactions yet</h3><p>Add a transaction or choose a different month or filter.</p><a class="btn btn-outline-primary" href="<?= e(url('transaction')) ?>">Add your first transaction</a></div><?php return; } ?>
+<div class="table-responsive"><table class="table ledger-table"><thead><tr><th>Transaction</th><th>Date</th><th>Payment method</th><th class="text-end">Amount</th><?php if($actions): ?><th class="text-end no-print">Actions</th><?php endif; ?></tr></thead><tbody>
+<?php foreach($rows as $r): ?><tr><td><div class="transaction-name"><span class="transaction-symbol <?= $r['type']==='Income'?'income':'expense' ?>"><?= $r['type']==='Income'?'↙':'↗' ?></span><div><strong><?= e($r['category_name']) ?></strong><small><?= e($r['description'] ?: $r['type']) ?></small></div></div></td><td><?= e(date('d M Y',strtotime($r['transaction_date']))) ?></td><td><span class="method-pill"><?= e($r['method_name']) ?></span></td><td class="text-end money <?= $r['type']==='Income'?'text-income':'' ?>"><?= $r['type']==='Income'?'+':'−' ?><?= money(cents($r['amount'])) ?></td><?php if($actions): ?><td class="text-end no-print"><div class="row-actions"><a class="btn btn-sm btn-light" aria-label="Edit transaction <?= (int)$r['transaction_id'] ?>" href="<?= e(url('transaction',['id'=>$r['transaction_id']])) ?>">Edit</a><form method="post" action="<?= e(url('transactions',['month'=>$month])) ?>" data-confirm="Delete this transaction? This cannot be undone."><?= csrf() ?><input type="hidden" name="action" value="delete_transaction"><input type="hidden" name="transaction_id" value="<?= (int)$r['transaction_id'] ?>"><input type="hidden" name="month" value="<?= e($month) ?>"><button class="btn btn-sm btn-delete" aria-label="Delete transaction <?= (int)$r['transaction_id'] ?>">Delete</button></form></div></td><?php endif; ?></tr><?php endforeach; ?>
+</tbody></table></div><?php }

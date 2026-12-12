@@ -1,0 +1,16 @@
+/config/database.php
+/.env
+/.env.*
+!/.env.example
+/.vercel/
+/.runtime/
+/vendor/
+/node_modules/
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+/backups/
+.DS_Store
+Thumbs.db

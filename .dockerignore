@@ -1,0 +1,17 @@
+.git
+.github
+.vercel
+.env
+.env.*
+config
+docs
+tests
+backups
+vendor
+node_modules
+.runtime
+*.log
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx

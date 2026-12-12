@@ -1,0 +1,15 @@
+FROM dunglas/frankenphp:1-php8.4-alpine
+
+WORKDIR /app
+RUN install-php-extensions pdo_mysql redis \
+    && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+COPY deploy/php.ini /usr/local/etc/php/conf.d/ledger.ini
+COPY Caddyfile /etc/caddy/Caddyfile
+COPY app ./app
+COPY public ./public
+COPY database ./database
+COPY scripts ./scripts
+COPY .pocket-ledger-project ./
+ENV APP_ENV=production PORT=80
+EXPOSE 80
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
